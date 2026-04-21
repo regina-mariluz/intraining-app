@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elementum Calisthenics - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "tertiary": "#00e1ab",
+                        "error-container": "#93000a",
+                        "secondary-container": "#e10181",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#8d004f",
+                        "tertiary-fixed": "#36ffc4",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#0035be",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "primary": "#b8c3ff",
+                        "on-tertiary": "#003828",
+                        "surface": "#131313",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#002388",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-secondary-fixed": "#3e001f",
+                        "surface-variant": "#353534",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#b8c3ff",
+                        "on-secondary": "#640036",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00513c",
+                        "secondary": "#ffb0cb",
+                        "on-tertiary-fixed": "#002116",
+                        "secondary-fixed": "#ffd9e3",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "secondary-fixed-dim": "#ffb0cb",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#00e1ab",
+                        "tertiary-container": "#007c5d",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#2e5bff",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary-container": "#b6ffe0",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e90a2",
+                        "outline-variant": "#434656",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001356",
+                        "inverse-primary": "#124af0",
+                        "on-primary-container": "#efefff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; }
+        .glass-panel { background: rgba(53, 53, 52, 0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar (Web/Desktop Shell) -->
+<header class="hidden md:flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50 bg-[#131313] dark:bg-[#131313] text-[#b8c3ff] dark:text-[#b8c3ff] border-none">
+<button class="scale-95 transition-transform duration-200 hover:bg-white/5 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/60">close</span>
+</button>
+<span class="font-headline font-black tracking-tighter text-xl text-[#b8c3ff] uppercase">KINETIC</span>
+<button class="scale-95 transition-transform duration-200 hover:bg-white/5 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/60">more_vert</span>
+</button>
+</header>
+<!-- Canvas: Dashboard Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-6 pt-12 pb-32 md:pt-32">
+<!-- Header & Streak -->
+<div class="flex justify-between items-start mb-16">
+<div>
+<h1 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-1">
+                    Good Morning,
+                </h1>
+<p class="font-body text-xl text-on-surface-variant">Athlete.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-5 py-2.5 rounded-full border-none shadow-none">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline font-bold text-on-surface text-sm tracking-wide">12 Days</span>
+</div>
+</div>
+<!-- Activity Rings (Minimalist) -->
+<div class="grid grid-cols-3 gap-6 mb-16">
+<!-- Consistency (Blue/Back) -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-container-highest opacity-30" cx="50" cy="50" fill="transparent" r="46" stroke-width="8"></circle>
+<circle class="stroke-primary" cx="50" cy="50" fill="transparent" r="46" stroke-dasharray="289" stroke-dashoffset="40" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-headline font-bold text-xl md:text-2xl text-on-surface">85<span class="text-sm">%</span></span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant">Consistency</span>
+</div>
+<!-- Volume (Pink/Chest) -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-container-highest opacity-30" cx="50" cy="50" fill="transparent" r="46" stroke-width="8"></circle>
+<circle class="stroke-secondary" cx="50" cy="50" fill="transparent" r="46" stroke-dasharray="289" stroke-dashoffset="120" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-headline font-bold text-xl md:text-2xl text-on-surface">60<span class="text-sm">%</span></span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant">Volume</span>
+</div>
+<!-- Frequency (Green/Legs) -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-container-highest opacity-30" cx="50" cy="50" fill="transparent" r="46" stroke-width="8"></circle>
+<circle class="stroke-tertiary" cx="50" cy="50" fill="transparent" r="46" stroke-dasharray="289" stroke-dashoffset="70" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-headline font-bold text-xl md:text-2xl text-on-surface">75<span class="text-sm">%</span></span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant">Frequency</span>
+</div>
+</div>
+<!-- Primary Action Card: Start Today's Workout -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 md:p-12 relative overflow-hidden group cursor-pointer border-none shadow-none flex flex-col justify-end min-h-[320px]">
+<!-- Subtle gradient mapping to 'Back' muscle group (Electric Blue) -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/20 to-transparent mix-blend-screen pointer-events-none transition-opacity duration-500 group-hover:opacity-70"></div>
+<!-- Optional conceptual background texture -->
+<div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-overlay grayscale" data-alt="close up of muscular male back performing pull up in dark gritty cinematic gym lighting high contrast" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4TBXyTJnb0luUULK3cpuupPKiwYcLTX9ldy6Y8NEH3uBvUSpgKUYu5gpaLPOQ6Kr8aAJAYB8DTTG_rJXYoVYUpWUMTIVa6SNCClK6Qw4qGnEZ0MaIDHJUaQMq_DT6wVs8dpZBOmIBPQRD0IcJbFw_4m3hhu5IQW4Vp2WQE0P1OKN3tRUXvDp6-MPx14m9AkTAyK9yVEXdz5EiK40hHHSjHjKdyw_uOcSg0gFi0rYFXVH_gB-hvL7bqBjkgzEk16vepkjM94qNt_F-');"></div>
+<div class="relative z-10 w-full flex justify-between items-end">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.05em] text-primary mb-3 block">Today's Protocol</span>
+<h2 class="font-headline text-5xl md:text-7xl font-bold text-on-surface leading-none mb-4">
+                        Pull Day
+                    </h2>
+<p class="font-body text-on-surface-variant text-base md:text-lg max-w-sm">
+                        Focusing on strict muscle-ups, front lever progressions, and vertical pulling volume.
+                    </p>
+</div>
+<!-- Glassmorphism Play Button -->
+<div class="glass-panel w-16 h-16 rounded-full flex items-center justify-center shadow-[0_0_32px_rgba(46,91,255,0.2)] group-hover:scale-105 transition-transform duration-300 ease-out flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-8 pb-4 bg-[#131313]/90 backdrop-blur-xl z-50 rounded-t-[2rem] shadow-[0_-8px_32px_rgba(0,0,0,0.4)] border-none">
+<!-- Active Tab: Dashboard/Home -->
+<button class="tap-highlight-none active:scale-90 bg-[#2e5bff] text-white rounded-full p-3 flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="tap-highlight-none active:scale-90 text-white/40 p-3 hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">fitness_center</span>
+</button>
+<button class="tap-highlight-none active:scale-90 text-white/40 p-3 hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">stacked_line_chart</span>
+</button>
+<button class="tap-highlight-none active:scale-90 text-white/40 p-3 hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+</body></html>

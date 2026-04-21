@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Workout - Dominadas Estrictas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#2e5bff",
+                        "outline": "#8e90a2",
+                        "on-tertiary-fixed-variant": "#00513c",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#36ffc4",
+                        "secondary-fixed": "#ffd9e3",
+                        "surface": "#131313",
+                        "tertiary-container": "#007c5d",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed-dim": "#00e1ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed": "#002116",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "on-tertiary-container": "#b6ffe0",
+                        "on-secondary": "#640036",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#3e001f",
+                        "secondary": "#ffb0cb",
+                        "on-tertiary": "#003828",
+                        "surface-variant": "#353534",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#00e1ab",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#0035be",
+                        "secondary-fixed-dim": "#ffb0cb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#8d004f",
+                        "inverse-primary": "#124af0",
+                        "on-primary": "#002388",
+                        "on-surface-variant": "#c4c5d9",
+                        "primary": "#b8c3ff",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#efefff",
+                        "primary-fixed": "#dde1ff",
+                        "background": "#131313",
+                        "secondary-container": "#e10181",
+                        "outline-variant": "#434656",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-tint": "#b8c3ff",
+                        "on-primary-fixed": "#001356",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        h1, h2, h3, h4, h5, h6, .display-text {
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        /* Progress Ring SVG styles */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen pb-6">
+<!-- TopAppBar Semantic Shell -->
+<header class="docked full-width top-0 no-borders bg-[#1c1b1b] flat no shadows tonal-layering flex justify-between items-center w-full px-6 py-4 sticky z-10">
+<button aria-label="Close session" class="scale-95 transition-transform duration-200 hover:bg-white/5 rounded-full p-2 flex items-center justify-center text-[#b8c3ff] dark:text-[#b8c3ff]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<div class="font-['Manrope'] font-bold tracking-widest text-[0.75rem] uppercase text-[#b8c3ff] font-black tracking-tighter">
+            ACTIVE SESSION
+        </div>
+<button aria-label="More options" class="scale-95 transition-transform duration-200 hover:bg-white/5 rounded-full p-2 flex items-center justify-center text-[#b8c3ff] dark:text-[#b8c3ff]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col px-6 pt-6 pb-24 max-w-md mx-auto w-full">
+<!-- Header Info -->
+<div class="flex flex-col mb-8 mt-2">
+<span class="font-label text-[0.75rem] text-primary tracking-[0.05em] uppercase mb-1">Serie 3 de 4</span>
+<h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight">Dominadas Estrictas</h1>
+</div>
+<!-- Demo Visual Area -->
+<div class="w-full aspect-[16/9] rounded-xl bg-surface-container-low overflow-hidden mb-12 relative flex items-center justify-center border-0">
+<img alt="Athlete performing a strict bodyweight pull-up on a straight bar against a dark studio background with high contrast blue lighting" class="w-full h-full object-cover opacity-60 mix-blend-luminosity" data-alt="Athlete performing a strict bodyweight pull-up on a straight bar against a dark studio background with high contrast blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiCx0GA5kolYA5wbCWZwAswrzvzKL-FfKOV2O70NrStOGog__g-elOYqbA-EHzdJe_87hFboSDIx9IHOOdD7R8pmBP1W49Ez-D5zG-j9cJx3zWanW2Mp9wWQmH1aTgQDsPVcRe1Nj2KbmsLIUUHrGr4lBiynupsonSOUJTqdgt9ogY3-KoosnXbVvdQuFOUmEqhfkD4UdC4FVkGgGcEXGz5AanElI-7GH6isONf4MngY2wOQAPqmUenu-Vk34HV4cao5SaUHTRKaYZ"/>
+<!-- Play button overlay for GIF concept -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-12 h-12 rounded-full bg-surface-variant/60 backdrop-blur-[24px] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<!-- Core UI: Reps Counter & Progress Ring -->
+<div class="flex items-center justify-center mb-16 relative w-full px-4">
+<!-- Decrease Button -->
+<button aria-label="Decrease reps" class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center active:scale-95 transition-transform shrink-0 z-10 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+<span class="material-symbols-outlined text-on-surface text-3xl" style="font-variation-settings: 'FILL' 0;">remove</span>
+</button>
+<!-- Massive Number Display with Ring -->
+<div class="relative w-48 h-48 flex items-center justify-center mx-auto">
+<!-- SVG Progress Ring -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<!-- Unfilled Track -->
+<circle class="stroke-surface-container-highest opacity-30" cx="50" cy="50" fill="none" r="46" stroke-width="4"></circle>
+<!-- Filled Track (Back focus = Electric Blue / Primary) -->
+<circle class="progress-ring__circle stroke-primary" cx="50" cy="50" fill="none" r="46" stroke-dasharray="289.026" stroke-dashoffset="72.256" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="flex flex-col items-center justify-center text-center z-10">
+<span class="font-headline text-[4rem] leading-none font-bold text-on-surface tracking-tighter">12</span>
+<span class="font-label text-[0.75rem] text-outline tracking-[0.05em] uppercase mt-2">Reps</span>
+</div>
+</div>
+<!-- Increase Button -->
+<button aria-label="Increase reps" class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center active:scale-95 transition-transform shrink-0 z-10 shadow-[0_8px_32px_rgba(46,91,255,0.2)]">
+<span class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+</div>
+<!-- Secondary UI: Details Bento Layout -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<!-- Rest Timer Block -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label text-[0.75rem] text-outline tracking-[0.05em] uppercase">REST</span>
+<span class="material-symbols-outlined text-outline text-sm" style="font-variation-settings: 'FILL' 0;">timer</span>
+</div>
+<div class="font-headline text-2xl font-bold text-on-surface">01:00</div>
+</div>
+<!-- Additional Weight Input (Ghost Input Style) -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col justify-between relative group">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label text-[0.75rem] text-outline tracking-[0.05em] uppercase">WEIGHT</span>
+<span class="material-symbols-outlined text-outline text-sm" style="font-variation-settings: 'FILL' 0;">fitness_center</span>
+</div>
+<div class="relative mt-1">
+<input aria-label="Additional weight" class="w-full bg-transparent border-0 border-b border-outline-variant/15 p-0 pb-1 text-2xl font-headline font-bold text-on-surface focus:ring-0 focus:border-primary transition-colors focus:outline-none" type="text" value="+ 0 kg"/>
+</div>
+</div>
+</div>
+<!-- History Note -->
+<div class="flex justify-center mb-8">
+<p class="font-body text-sm text-outline">Serie anterior: 12 reps</p>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-xl px-6 py-6 pb-10 z-40">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary-container text-on-primary-container font-headline font-bold text-lg py-4 rounded-full active:scale-[0.98] transition-transform flex justify-center items-center gap-2 shadow-[0_8px_32px_rgba(46,91,255,0.15)]">
+                Completar Serie
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+</div>
+</body></html>

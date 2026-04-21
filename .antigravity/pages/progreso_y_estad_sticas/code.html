@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress &amp; Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "tertiary": "#00e1ab",
+                        "error-container": "#93000a",
+                        "secondary-container": "#e10181",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#8d004f",
+                        "tertiary-fixed": "#36ffc4",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#0035be",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "primary": "#b8c3ff",
+                        "on-tertiary": "#003828",
+                        "surface": "#131313",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#002388",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-secondary-fixed": "#3e001f",
+                        "surface-variant": "#353534",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#b8c3ff",
+                        "on-secondary": "#640036",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00513c",
+                        "secondary": "#ffb0cb",
+                        "on-tertiary-fixed": "#002116",
+                        "secondary-fixed": "#ffd9e3",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "secondary-fixed-dim": "#ffb0cb",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#00e1ab",
+                        "tertiary-container": "#007c5d",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#2e5bff",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary-container": "#b6ffe0",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e90a2",
+                        "outline-variant": "#434656",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001356",
+                        "inverse-primary": "#124af0",
+                        "on-primary-container": "#efefff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            font-family: theme('fontFamily.body');
+        }
+        .display-lg {
+            font-family: theme('fontFamily.headline');
+            font-size: 3.5rem;
+            line-height: 1;
+            font-weight: 800;
+        }
+        .title-md {
+            font-family: theme('fontFamily.body');
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+        .label-md {
+            font-family: theme('fontFamily.label');
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased pb-24 md:pb-0 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#1c1b1b] px-6 py-4 flex justify-between items-center transition-transform duration-200 flat no shadows tonal-layering">
+<button class="text-[#b8c3ff] dark:text-[#b8c3ff] hover:bg-white/5 p-2 rounded-full scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="text-[#b8c3ff] font-black tracking-tighter text-xl font-['Manrope'] font-bold tracking-[0.2em] text-[0.75rem] uppercase">KINETIC</h1>
+<button class="text-white/60 hover:bg-white/5 p-2 rounded-full scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-12">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<h2 class="display-lg text-primary">Insights</h2>
+<p class="title-md text-on-surface-variant">Last 30 Days Activity</p>
+</section>
+<!-- Main Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Consistency Card -->
+<div class="bg-surface-container-low rounded-xl p-8 flex flex-col justify-between h-64 relative overflow-hidden">
+<div class="flex justify-between items-start z-10">
+<span class="label-md text-on-surface-variant">Consistency</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="z-10">
+<div class="display-lg text-secondary">86<span class="text-3xl text-secondary/50">%</span></div>
+<p class="text-sm text-on-surface-variant mt-2">+12% vs last month</p>
+</div>
+<!-- Abstract decorative shape -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+</div>
+<!-- Volume Card -->
+<div class="bg-surface-container-low rounded-xl p-8 flex flex-col justify-between h-64">
+<div class="flex justify-between items-start">
+<span class="label-md text-on-surface-variant">Total Volume</span>
+<span class="material-symbols-outlined text-tertiary">fitness_center</span>
+</div>
+<div>
+<div class="display-lg text-tertiary">14.2<span class="text-3xl text-tertiary/50">k</span></div>
+<p class="text-sm text-on-surface-variant mt-2">reps completed</p>
+</div>
+</div>
+</section>
+<!-- Activity Chart Placeholder -->
+<section class="bg-surface-container-low rounded-xl p-8 h-80 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<span class="label-md text-on-surface-variant">Workout Frequency</span>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 relative">
+<!-- Conceptual Bar Chart -->
+<div class="w-full bg-primary/20 rounded-t-sm" style="height: 40%"></div>
+<div class="w-full bg-primary/40 rounded-t-sm" style="height: 60%"></div>
+<div class="w-full bg-primary/30 rounded-t-sm" style="height: 50%"></div>
+<div class="w-full bg-primary rounded-t-sm" style="height: 90%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm" style="height: 30%"></div>
+<div class="w-full bg-primary/50 rounded-t-sm" style="height: 70%"></div>
+<div class="w-full bg-primary/80 rounded-t-sm" style="height: 85%"></div>
+</div>
+<div class="flex justify-between mt-4 text-xs text-on-surface-variant font-body">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</section>
+<!-- Personal Records (Bento) -->
+<section>
+<h3 class="title-md text-on-surface mb-6">Personal Records</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- PR 1 -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center justify-between">
+<div>
+<div class="label-md text-on-surface-variant mb-1">Muscle Ups</div>
+<div class="font-headline font-bold text-3xl text-primary">8 <span class="text-lg text-primary/50">reps</span></div>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-primary/20 flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="80, 100" stroke-width="4"></path>
+</svg>
+<span class="material-symbols-outlined text-primary text-sm">arrow_upward</span>
+</div>
+</div>
+<!-- PR 2 -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center justify-between">
+<div>
+<div class="label-md text-on-surface-variant mb-1">Handstand PU</div>
+<div class="font-headline font-bold text-3xl text-secondary">12 <span class="text-lg text-secondary/50">reps</span></div>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-secondary/20 flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-width="4"></path>
+</svg>
+<span class="material-symbols-outlined text-secondary text-sm">star</span>
+</div>
+</div>
+<!-- PR 3 -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center justify-between">
+<div>
+<div class="label-md text-on-surface-variant mb-1">Front Lever</div>
+<div class="font-headline font-bold text-3xl text-tertiary">15<span class="text-lg text-tertiary/50">s</span></div>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-tertiary/20 flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-width="4"></path>
+</svg>
+<span class="material-symbols-outlined text-tertiary text-sm">arrow_upward</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-8 pb-4 bg-[#131313]/90 backdrop-blur-xl rounded-t-[2rem] z-50 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] no-borders tonal-transition">
+<a class="text-white/40 p-3 hover:text-white transition-colors tap-highlight-none active:scale-90 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</a>
+<a class="text-white/40 p-3 hover:text-white transition-colors tap-highlight-none active:scale-90 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+</a>
+<a class="bg-[#2e5bff] text-white rounded-full p-3 hover:text-white transition-colors tap-highlight-none active:scale-90 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" data-icon="stacked_line_chart">stacked_line_chart</span>
+</a>
+<a class="text-white/40 p-3 hover:text-white transition-colors tap-highlight-none active:scale-90 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</nav>
+</body></html>

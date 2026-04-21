@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic - Workout Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "tertiary": "#00e1ab",
+                        "error-container": "#93000a",
+                        "secondary-container": "#e10181",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#8d004f",
+                        "tertiary-fixed": "#36ffc4",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#0035be",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "primary": "#b8c3ff",
+                        "on-tertiary": "#003828",
+                        "surface": "#131313",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#002388",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-secondary-fixed": "#3e001f",
+                        "surface-variant": "#353534",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#b8c3ff",
+                        "on-secondary": "#640036",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00513c",
+                        "secondary": "#ffb0cb",
+                        "on-tertiary-fixed": "#002116",
+                        "secondary-fixed": "#ffd9e3",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "secondary-fixed-dim": "#ffb0cb",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#00e1ab",
+                        "tertiary-container": "#007c5d",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#2e5bff",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary-container": "#b6ffe0",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e90a2",
+                        "outline-variant": "#434656",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001356",
+                        "inverse-primary": "#124af0",
+                        "on-primary-container": "#efefff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container pb-28 md:pb-0">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-40 bg-[#131313] dark:bg-[#131313] no-borders bg-[#1c1b1b] flat no shadows tonal-layering">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<button aria-label="Close" class="text-[#b8c3ff] dark:text-[#b8c3ff] hover:bg-white/5 p-2 rounded-full scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<h1 class="text-[#b8c3ff] font-black tracking-tighter text-xl uppercase">KINETIC</h1>
+<button aria-label="More options" class="text-[#b8c3ff] dark:text-[#b8c3ff] hover:bg-white/5 p-2 rounded-full scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Search Bar (Ghost Input) -->
+<div class="mb-10 relative">
+<div class="flex items-center border-b border-outline-variant/15 focus-within:border-primary transition-colors duration-300 pb-2">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant font-body text-lg p-0 h-10 outline-none" placeholder="Search routines, muscles, or goals..." type="text"/>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+<!-- Section Title -->
+<div class="mb-8">
+<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight">LIBRARY</h2>
+<p class="font-body text-on-surface-variant mt-2">Master your own weight.</p>
+</div>
+<!-- Filters (Glassmorphism Pills) -->
+<div class="flex gap-3 overflow-x-auto pb-4 mb-8 no-scrollbar w-full hide-scrollbar" style="scrollbar-width: none;">
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-xs uppercase tracking-[0.05em] hover:bg-primary-container hover:text-white transition-colors">All</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-primary-container text-white font-label text-xs uppercase tracking-[0.05em] shadow-[0_0_16px_rgba(46,91,255,0.4)]">Push</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-xs uppercase tracking-[0.05em] hover:bg-secondary-container hover:text-white transition-colors">Pull</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-xs uppercase tracking-[0.05em] hover:bg-tertiary hover:text-on-tertiary transition-colors">Legs</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-xs uppercase tracking-[0.05em] hover:bg-primary hover:text-on-primary transition-colors">Mobility</button>
+</div>
+<!-- Routine Cards Layout (Asymmetric/Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Push Foundations -->
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors duration-300 md:col-span-2 lg:col-span-2 aspect-[16/9] md:aspect-[21/9]">
+<!-- Background Image Layer with slight dark overlay -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity group-hover:opacity-50 transition-opacity duration-500" data-alt="Muscular male athlete performing an explosive push-up in a dark, moody industrial gym setting, dramatic rim lighting highlighting upper body musculature" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUisEtIBRBELJroHj33D04xuIZaVTN8Nh2x17ChLMiYjFREFECh92i63Z6KCVn3jLN0eZ4Yk70ZllQdNvH97yHGwlGC7gEJ3WITO9fyZufh0yg1SbIppl7rtgP-095laK4Q05BRXZ7BVb0C45lK_4UOmp2tmGVmgqXppJyhRz4aKR1jq0D9geNhh38kKu6dwbZwLYDrC8uihgDeOFo4IKyDXqoz7UqTxxZeDHl2uI7p1dp3iMrq-fDGFwFg_7aQ230NP3lXcBF95sf');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-surface-variant/60 backdrop-blur-xl rounded-full text-primary font-label text-[10px] uppercase tracking-widest border border-outline-variant/15">Beginner</span>
+<span class="text-on-surface-variant font-label text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 45 MIN</span>
+</div>
+<h3 class="font-headline font-bold text-3xl md:text-5xl text-on-surface mb-2 tracking-tight group-hover:text-primary transition-colors">Push Foundations</h3>
+<div class="flex justify-between items-end">
+<p class="font-body text-on-surface-variant text-sm max-w-sm hidden md:block">Master the mechanics of horizontal and vertical pushing movements. Focus on form and chest engagement.</p>
+<button class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Pull Mastery -->
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors duration-300 aspect-square md:aspect-auto">
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity group-hover:opacity-40 transition-opacity duration-500" data-alt="Close up of chalked hands gripping a pull-up bar against a dark background, tense back muscles visible, cinematic high-contrast lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxIJigyWVZIzDQbQ_WipeXHivvcNtgpE3lKYtGSOKv-zpY8vW3ydqEXu_O3m0aEz8QLWrEoGH6kEOEhERJNaGhHX29Twaj368yJRkoxY37_30lkHUrJGT-KSXZ_H9F8VfW6BclLFokchSdCFULZteW27pS1ayKusOK6diOZ_5FG5DgEcudyNOvlJfPkyEj1hLYbLWYPX-ENCjkRBfm0FC6vPudbYh5u8Oz-pmEJvMEMJX3l94p1Fd0i9JoXKpMCIGpjN9kBDVdSp7S');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-between">
+<div class="self-end">
+<span class="px-3 py-1 bg-surface-variant/60 backdrop-blur-xl rounded-full text-secondary font-label text-[10px] uppercase tracking-widest border border-outline-variant/15">Intermediate</span>
+</div>
+<div>
+<span class="text-on-surface-variant font-label text-xs flex items-center gap-1 mb-2"><span class="material-symbols-outlined text-[14px]">timer</span> 60 MIN</span>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-4 tracking-tight group-hover:text-secondary transition-colors">Pull Mastery</h3>
+<div class="flex gap-2">
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Leg Power -->
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors duration-300 aspect-square md:aspect-auto">
+<div class="absolute top-0 right-0 p-6">
+<span class="material-symbols-outlined text-tertiary text-4xl opacity-50 group-hover:opacity-100 transition-opacity">bolt</span>
+</div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<div class="flex items-center gap-3 mb-3">
+<span class="px-3 py-1 bg-surface-variant/60 backdrop-blur-xl rounded-full text-tertiary font-label text-[10px] uppercase tracking-widest border border-outline-variant/15">Advanced</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-2 tracking-tight group-hover:text-tertiary transition-colors">Leg Power</h3>
+<p class="font-body text-on-surface-variant text-sm mb-4">Explosive plyometrics and deep mobility work for lower body absolute strength.</p>
+<div class="flex justify-between items-center border-t border-outline-variant/15 pt-4">
+<span class="text-on-surface-variant font-label text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 50 MIN</span>
+<span class="text-on-surface-variant font-label text-xs">8 EXERCISES</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Full Body Mobility -->
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors duration-300 md:col-span-2 lg:col-span-2 aspect-[16/9] md:aspect-[21/9]">
+<div class="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-primary-container/10 to-transparent"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-center">
+<div class="max-w-md">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-surface-variant/60 backdrop-blur-xl rounded-full text-primary-fixed-dim font-label text-[10px] uppercase tracking-widest border border-outline-variant/15">Recovery</span>
+<span class="text-on-surface-variant font-label text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 30 MIN</span>
+</div>
+<h3 class="font-headline font-bold text-3xl md:text-4xl text-on-surface mb-3 tracking-tight">Full Body Mobility</h3>
+<p class="font-body text-on-surface-variant text-sm mb-6">Essential active recovery. Unlock joints, improve range of motion, and prevent injury.</p>
+<button class="px-6 py-3 rounded-full bg-surface-container-high text-on-surface font-label text-sm uppercase tracking-widest hover:bg-surface-variant transition-colors border border-outline-variant/15">View Details</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-[2rem] bg-[#131313]/90 backdrop-blur-xl no-borders tonal-transition shadow-[0_-8px_32px_rgba(0,0,0,0.4)] tap-highlight-none active:scale-90 flex justify-around items-center px-8 pb-4 h-20 md:hidden">
+<button aria-label="Dashboard" class="flex flex-col items-center justify-center hover:text-white transition-colors text-white/40 p-3">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+</button>
+<button aria-label="Library" class="flex flex-col items-center justify-center bg-[#2e5bff] text-white rounded-full p-3 shadow-[0_4px_16px_rgba(46,91,255,0.4)]">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</button>
+<button aria-label="Stats" class="flex flex-col items-center justify-center hover:text-white transition-colors text-white/40 p-3">
+<span class="material-symbols-outlined text-[24px]">stacked_line_chart</span>
+</button>
+<button aria-label="Profile" class="flex flex-col items-center justify-center hover:text-white transition-colors text-white/40 p-3">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</button>
+</nav>
+</body></html>

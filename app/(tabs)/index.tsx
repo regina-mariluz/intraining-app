@@ -1,98 +1,151 @@
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, Platform, StyleSheet, TouchableOpacity, RefreshControl } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
+import { WorkoutService } from '../../libs/services/workoutService';
+import { useWorkoutStore } from '../../store/useWorkoutStore';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const insets = useSafeAreaInsets();
+  const [refreshing, setRefreshing] = useState(false);
+  const [stats, setStats] = useState({ totalReps: 0, sessions: 0 });
+  const [isDataLoaded, setIsDataLoaded] = useState(false);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  // Truco: Suscribirnos a los cambios de la sesión para refetchear
+  const currentSet = useWorkoutStore(state => state.currentSet);
+  const isResting = useWorkoutStore(state => state.isResting);
+
+  const loadData = async () => {
+    const weeklyStats = await WorkoutService.getWeeklyStats();
+    setStats(weeklyStats);
+    setIsDataLoaded(true);
+  };
+
+  useEffect(() => {
+    loadData();
+  }, [currentSet, isResting]); // Reload automatico tras completar cosas del store
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await loadData();
+    setRefreshing(false);
+  };
+
+  // Mocked calculations based on real data
+  const consistency = Math.min(100, Math.round((stats.sessions / 4) * 100)) || 0; // Meta: 4 sesiones sem
+  const volumePercentage = Math.min(100, Math.round((stats.totalReps / 500) * 100)) || 0; // Meta: 500 reps sem
+
+  return (
+    <View className="flex-1 bg-surface-dim">
+      <ScrollView 
+        className="flex-1 w-full max-w-4xl mx-auto px-6"
+        contentContainerStyle={{ 
+          paddingTop: insets.top + 48,
+          paddingBottom: 128 
+        }}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#b8c3ff" />}
+      >
+        {/* Header & Streak */}
+        <View className="flex-row justify-between items-start mb-16">
+          <View>
+            <Text className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-1">
+              Buenos Días,
+            </Text>
+            <Text className="font-body text-xl text-on-surface-variant">Atleta.</Text>
+          </View>
+          <View className="flex-row items-center gap-2 bg-surface-container-high px-5 py-2.5 rounded-full">
+            <MaterialIcons name="local-fire-department" size={20} color="#ffb0cb" />
+            <Text className="font-headline font-bold text-on-surface text-sm tracking-wide">
+              {stats.sessions} Días
+            </Text>
+          </View>
+        </View>
+
+        {/* Activity Rings (Responsive to Supabase Data) */}
+        <View className="flex-row justify-between gap-6 mb-16">
+          {/* Consistency */}
+          <View className="flex-col items-center gap-4 flex-1">
+            <View className="relative w-20 h-20 items-center justify-center">
+              <View className="absolute inset-0 rounded-full border-[8px] border-surface-container-highest opacity-30" />
+              <View className="absolute inset-0 rounded-full border-[8px] border-primary" style={{ borderLeftColor: 'transparent', transform: [{ rotate: `${45 + (consistency * 3.6)}deg` }] }} />
+              <Text className="font-headline font-bold text-xl text-on-surface">
+                {consistency}<Text className="text-sm">%</Text>
+              </Text>
+            </View>
+            <Text className="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant text-center">
+              Consistencia
+            </Text>
+          </View>
+
+          {/* Volume */}
+          <View className="flex-col items-center gap-4 flex-1">
+            <View className="relative w-20 h-20 items-center justify-center">
+              <View className="absolute inset-0 rounded-full border-[8px] border-surface-container-highest opacity-30" />
+              <View className="absolute inset-0 rounded-full border-[8px] border-secondary" style={{ borderRightColor: 'transparent', borderBottomColor: 'transparent' }} />
+              <Text className="font-headline font-bold text-xl text-on-surface">
+                {stats.totalReps}<Text className="text-[10px]">\nreps</Text>
+              </Text>
+            </View>
+            <Text className="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant text-center">
+              Vol. Semanal
+            </Text>
+          </View>
+
+          {/* Frequency */}
+           <View className="flex-col items-center gap-4 flex-1">
+            <View className="relative w-20 h-20 items-center justify-center">
+              <View className="absolute inset-0 rounded-full border-[8px] border-surface-container-highest opacity-30" />
+              <View className="absolute inset-0 rounded-full border-[8px] border-tertiary" style={{ borderRightColor: 'transparent' }} />
+              <Text className="font-headline font-bold text-xl text-on-surface">
+                {stats.sessions}<Text className="text-sm">/4</Text>
+              </Text>
+            </View>
+            <Text className="font-label text-[10px] uppercase tracking-[0.05em] text-on-surface-variant text-center">
+              Sesiones
+            </Text>
+          </View>
+        </View>
+
+        {/* Primary Action Card: Start Today's Workout */}
+        <TouchableOpacity 
+          onPress={() => router.push('/workout')}
+          activeOpacity={0.8}
+          className="bg-surface-container-low rounded-[32px] p-8 md:p-12 relative overflow-hidden group min-h-[320px] justify-end flex-col"
+        >
+          {/* Gradiente sutil y overlay */}
+          <Image 
+            source={{ uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4TBXyTJnb0luUULK3cpuupPKiwYcLTX9ldy6Y8NEH3uBvUSpgKUYu5gpaLPOQ6Kr8aAJAYB8DTTG_rJXYoVYUpWUMTIVa6SNCClK6Qw4qGnEZ0MaIDHJUaQMq_DT6wVs8dpZBOmIBPQRD0IcJbFw_4m3hhu5IQW4Vp2WQE0P1OKN3tRUXvDp6-MPx14m9AkTAyK9yVEXdz5EiK40hHHSjHjKdyw_uOcSg0gFi0rYFXVH_gB-hvL7bqBjkgzEk16vepkjM94qNt_F-' }}
+            style={[StyleSheet.absoluteFillObject, { opacity: 0.1 }]}
+            contentFit="cover"
+          />
+          <View className="absolute inset-0 bg-primary-container/10" />
+
+          <View className="relative z-10 w-full flex-row justify-between items-end">
+            <View className="flex-1 pr-4">
+              <Text className="font-label text-[10px] uppercase tracking-[0.05em] text-primary mb-3">
+                Protocolo de Hoy
+              </Text>
+              <Text className="font-headline text-5xl md:text-7xl font-bold text-on-surface leading-none mb-4">
+                Día de Tirón
+              </Text>
+              <Text className="font-body text-on-surface-variant text-base md:text-lg max-w-sm">
+                Comienza la rutina actual y mira cómo tus métricas se actualizan.
+              </Text>
+            </View>
+
+            {/* Glassmorphism Play Button */}
+            <View className="w-16 h-16 rounded-full flex items-center justify-center bg-surface-variant/60" style={{
+              shadowColor: "#2e5bff", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.2, shadowRadius: 16
+            }}>
+              <MaterialIcons name="play-arrow" size={32} color="#b8c3ff" />
+            </View>
+          </View>
+        </TouchableOpacity>
+
+      </ScrollView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
